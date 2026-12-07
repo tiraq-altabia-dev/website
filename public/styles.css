@@ -339,3 +339,9 @@ footer#siteFooter:empty{display:none}
 main#app{display:flow-root}
 @media(min-width:1180px){header#siteHeader{height:79px;box-sizing:border-box}nav#mainNav{flex-wrap:nowrap}nav#mainNav a{white-space:nowrap}}
 .brand-name{white-space:nowrap}
+/* v4.1: no frame around the hero image, soft edges */
+.hero-art::before{display:none}
+.hero-art{padding:10px}
+.hero-art img{-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 64%,transparent 100%);filter:none;max-width:380px}
+/* hamburger at the far left in Arabic (end of the row) */
+@media(max-width:860px){#menuBtn{order:99}}
