@@ -337,3 +337,4 @@ main#app{min-height:100vh}
 footer#siteFooter:empty{display:none}
 
 main#app{display:flow-root}
+@media(min-width:1180px){header#siteHeader{height:79px;box-sizing:border-box}nav#mainNav{flex-wrap:nowrap}nav#mainNav a{white-space:nowrap}}
