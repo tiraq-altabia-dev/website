@@ -277,7 +277,7 @@ const Admin = {
     $('#logoutBtn').onclick=async()=>{ await this.api('/api/logout','POST',{}); this.token=''; localStorage.removeItem('tt-admin-token'); this.render(); };
     document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ this.tab=b.dataset.tab; this.render(); });
     const body=$('#adminBody');
-    if(this.tab==='dashboard'){ body.innerHTML=`<div class="stat-grid">${Object.entries(counts).map(([k,v])=>`<div class="stat"><b>${v}</b>${esc(k)}</div>`).join('')}</div>
+    if(this.tab==='dashboard'){ body.innerHTML=`<div class="stat-grid">${Object.entries(counts).map(([k,v])=>`<div class="stat"><b>${v}</b>${esc(({cases:['الحالات','Cases'],categories:['التصنيفات','Categories'],products:['المنتجات','Products'],articles:['المقالات','Articles'],faqs:['الأسئلة','FAQs'],experience:['الخبرات','Experience'],reviews:['الآراء','Reviews'],pendingReviews:['آراء بانتظار الموافقة','Pending reviews'],newMessages:['رسائل جديدة','New messages'],staff:['الموظفون','Staff']}[k]||[k,k])[lang==='ar'?0:1])}</div>`).join('')}</div>
       <div class="panel mt"><h3>${lang==='ar'?'آخر التعديلات':'Recent activity'}</h3>${d.audit.slice(0,8).map(a=>`<p class="small">${esc(a.at.slice(0,16).replace('T',' '))} — ${esc(a.actor)} · ${esc(a.action)} · ${esc(a.entity)} ${esc(a.detail||'')}</p>`).join('')}</div>`; }
     else if(this.tab==='audit'){ body.innerHTML=`<table><tr><th>time</th><th>actor</th><th>action</th><th>entity</th></tr>${d.audit.map(a=>`<tr><td>${esc(a.at.slice(0,16).replace('T',' '))}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.entity)} ${esc(a.detail||'')}</td></tr>`).join('')}</table>`; }
     else if(this.tab==='settings'){ body.innerHTML=`<form class="form-grid panel" id="setForm">
