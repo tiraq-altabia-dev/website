@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: tiraq-altabia
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: NODE_VERSION
+        value: "22"
+      # Secrets below are entered in the Render dashboard (never committed): sync:false
+      - { key: DATABASE_URL, sync: false }
+      - { key: ADMIN_INITIAL_PASSWORD, sync: false }
+      - { key: SITE_URL, sync: false }
+      - { key: IMAGEKIT_PUBLIC_KEY, sync: false }
+      - { key: IMAGEKIT_PRIVATE_KEY, sync: false }
+      - { key: IMAGEKIT_URL_ENDPOINT, sync: false }
+      - { key: B2_KEY_ID, sync: false }
+      - { key: B2_APP_KEY, sync: false }
+      - { key: B2_BUCKET, sync: false }
+      - { key: B2_ENDPOINT, sync: false }
+      - { key: FILEBASE_KEY, sync: false }
+      - { key: FILEBASE_SECRET, sync: false }
+      - { key: FILEBASE_BUCKET, sync: false }
+      - { key: FILEBASE_ENDPOINT, sync: false }
+      - { key: TURNSTILE_SITE_KEY, sync: false }
+      - { key: TURNSTILE_SECRET, sync: false }
+      - { key: SENTRY_DSN, sync: false }
+      - { key: TELEGRAM_BOT_TOKEN, sync: false }
+      - { key: TELEGRAM_CHAT_ID, sync: false }
+      - { key: RESEND_API_KEY, sync: false }
+      - { key: MAIL_TO, sync: false }

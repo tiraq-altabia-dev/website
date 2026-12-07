@@ -1,0 +1,19 @@
+{
+  "description": "Tiryaq Al-Tabia — bilingual natural preparations & complementary medicine site with admin dashboard.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "name": "tiryaq-al-tabia",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "3.0.0",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
+    "@sentry/node": "^11.23.0",
+    "pg": "^8.23.1"
+  }
+}

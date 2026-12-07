@@ -1,0 +1,6 @@
+.env
+data/db.json
+data/outbox.jsonl
+uploads/*
+!uploads/.keep
+node_modules
