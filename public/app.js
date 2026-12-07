@@ -60,7 +60,10 @@ function loadTS(){ if(window.turnstile) return Promise.resolve(); if(tsLoading) 
   tsLoading=new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); return tsLoading; }
 function attachTS(form){ const key=D&&D.config&&D.config.turnstileSiteKey; if(!form||!key||form.dataset.ts) return; form.dataset.ts='1';
   const box=document.createElement('div'); box.className='ts-box'; const btn=form.querySelector('button[type=submit],button.btn,button:not([type])'); form.insertBefore(box,btn);
-  loadTS().then(()=>{ form._tsId=window.turnstile.render(box,{sitekey:key,theme:'light',language:lang==='ar'?'ar':'en'}); }).catch(()=>{}); }
+  const go=()=>{ if(form._tsGo) return; form._tsGo=1; loadTS().then(()=>{ form._tsId=window.turnstile.render(box,{sitekey:key,theme:'light',language:lang==='ar'?'ar':'en'}); }).catch(()=>{}); };
+  /* load the ~3.6MB challenge only when the visitor reaches or touches the form */
+  form.addEventListener('focusin',go,{once:true}); form.addEventListener('pointerdown',go,{once:true});
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); go(); } },{rootMargin:'250px'}); io.observe(form); } else go(); }
 function resetTS(form){ try{ if(window.turnstile&&form._tsId!==undefined) window.turnstile.reset(form._tsId); }catch(e){} }
 const cfOf=f=>(new FormData(f)).get('cf-turnstile-response')||'';
 
