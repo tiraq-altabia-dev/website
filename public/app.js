@@ -49,7 +49,7 @@ function renderFooter(){
     <div><img src="/logo-128.webp" width="64" height="64" loading="lazy" alt="Tiryaq Al-Tabia"><p>${esc(t('aboutLead'))}</p></div>
     <div><h3 style="color:#fff">${esc(t('home'))}</h3><p><a href="/cases">${esc(t('cases'))}</a><br><a href="/products">${esc(t('products'))}</a><br><a href="/articles">${esc(t('articles'))}</a><br><a href="/faq">${esc(t('faq'))}</a><br><a href="/reviews">${esc(t('reviews'))}</a></p></div>
     <div><h3 style="color:#fff">${esc(t('contact'))}</h3><p>${s.phone?('☎ '+esc(s.phone)+'<br>'):''}${s.email?('✉ '+esc(s.email)+'<br>'):''}${social}</p></div>
-    <div><h3 style="color:#fff">—</h3><p><a href="/privacy">${esc(t('privacy'))}</a><br><a href="/terms">${esc(t('terms'))}</a></p><p class="small">${esc(t('disclaimer'))}</p><p class="small">© ${new Date().getFullYear()} ${esc(t('brand'))} — ${esc(t('rights'))} · <a class="adminlink" href="/admin">${esc(t('adminLogin'))}</a></p></div>
+    <div><h3 style="color:#fff">—</h3><p><a href="/privacy">${esc(t('privacy'))}</a><br><a href="/terms">${esc(t('terms'))}</a></p><p class="small">${esc(t('disclaimer'))}</p><p class="small">© ${new Date().getFullYear()} ${esc(t('brand'))} — ${esc(t('rights'))}</p></div>
   </div>`;
   const wa=$('#waFloat'); const n=(s.whatsapp||'').replace(/\D/g,''); wa.hidden=!n; wa.href=waLink(); $('#headerWa').href=waLink();
 }
@@ -220,7 +220,9 @@ function route(){
   const parts=location.pathname.replace(/^\/+|\/+$/g,'').split('/'); const page=parts[0]||''; let arg=''; try{ arg=decodeURIComponent(parts[1]||''); }catch(e){}
   document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===page||(page===''&&a.dataset.nav==='home')));
   const app=$('#app');
-  if(page===''||page==='home'){ app.innerHTML=Views.home(); bindWaForm(); bindReviewForm(); }
+  const AP=(document.querySelector('meta[name=x-ap]')||{}).content;
+  if(AP && location.pathname.replace(/\/+$/,'')===AP){ Admin.render(); }
+  else if(page===''||page==='home'){ app.innerHTML=Views.home(); bindWaForm(); bindReviewForm(); }
   else if(page==='reviews'){ app.innerHTML=Views.reviews(); bindReviewForm(); }
   else if(page==='cases'){ app.innerHTML=Views.cases(); bindCases(); }
   else if(page==='case'){ const c=D.cases.find(x=>x.slug===arg); app.innerHTML=c?Views.caseDetail(c):Views.cases(); if(c){ const sb=$('#shareBtn'); if(sb) sb.onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText(location.href); toast(t('share')+' ✓'); }; } bindCasesSoft(); }
@@ -234,7 +236,7 @@ function route(){
   else if(page==='contact'){ app.innerHTML=Views.contact(); bindWaForm(); }
   else if(page==='privacy'){ app.innerHTML=Views.policy('privacy'); }
   else if(page==='terms'){ app.innerHTML=Views.policy('terms'); }
-  else if(page==='admin'){ Admin.render(); }
+
   else { app.innerHTML=`<div class="empty"><h1>404</h1><p>${esc(t('notFound'))}</p><a class="btn" href="/">${esc(t('backHome'))}</a></div>`; }
   const it=arg&&({case:D.cases,product:D.products,article:D.articles}[page]||[]).find(x=>x.slug===arg);
   document.title=it?(pick(it,page==='product'?'name':'title')+' | '+t('brand')):((page&&t(page)!==page?t(page)+' | ':'')+t('brand'));
@@ -257,6 +259,7 @@ const Admin = {
   async api(path,method,body){ const r=await fetch(path,{method:method||'GET',headers:{'Content-Type':'application/json','Authorization':'Bearer '+this.token},body:body?JSON.stringify(body):undefined}); if(r.status===401){ this.token=''; localStorage.removeItem('tt-admin-token'); } return r.json(); },
   async render(){
     const app=$('#app');
+    const rm=/^#reset=([a-f0-9]{64})$/.exec(location.hash); if(rm){ return this.resetForm(app,rm[1]); }
     if(!this.token){ app.innerHTML=`<h1>${esc(t('admin'))}</h1><form class="form-grid panel" id="loginForm">
       <label>${esc(t('username'))}<input name="u" required></label><label>${esc(t('password'))}<input name="p" type="password" required></label>
       <button class="btn">${esc(t('login'))}</button><p class="small" id="loginErr"></p></form>`;
@@ -264,6 +267,9 @@ const Admin = {
         const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:fd.get('u'),password:fd.get('p'),cf:cfOf(e.target)})});
         const j=await r.json(); if(!r.ok){ $('#loginErr').textContent=j.error||'error'; resetTS(e.target); return; }
         this.token=j.token; localStorage.setItem('tt-admin-token',this.token); this.render(); };
+      const L=lang==='ar';
+      $('#loginForm').insertAdjacentHTML('beforeend',`<p class="small"><a href="#" id="forgotLnk">${L?'نسيت كلمة المرور؟':'Forgot password?'}</a></p>`);
+      $('#forgotLnk').onclick=e=>{ e.preventDefault(); this.forgot(app); };
       attachTS($('#loginForm'));
       return; }
     this.data=await this.api('/api/admin');
@@ -297,6 +303,28 @@ const Admin = {
       body.querySelectorAll('[data-h]').forEach(b=>b.onclick=async()=>{ const m=d.messages.find(x=>x.id===Number(b.dataset.h)); await this.api('/api/crud/messages/'+m.id,'POST',{handled:!m.handled}); this.render(); });
       body.querySelectorAll('[data-dm]').forEach(b=>b.onclick=async()=>{ if(!confirm('؟')) return; await this.api('/api/crud/messages/'+b.dataset.dm,'DELETE'); this.render(); }); }
     else { this.renderCrud(body); }
+  },
+  forgot(app){
+    const L=lang==='ar';
+    app.innerHTML=`<h1>${L?'استعادة كلمة المرور':'Reset password'}</h1><form class="form-grid panel" id="fpForm"><p class="small">${L?'أدخل اسم المستخدم (مدير). سيصل رابط الاستعادة إلى بريد وتلجرام المالك، صالح 30 دقيقة.':'Enter the admin username. A reset link goes to the owner email and Telegram, valid for 30 minutes.'}</p>
+      <label>${esc(t('username'))}<input name="u" required></label><button class="btn">${L?'إرسال الرابط':'Send link'}</button><p class="small" id="fpMsg"></p></form>`;
+    $('#fpForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target);
+      const r=await fetch('/api/forgot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:fd.get('u'),cf:cfOf(e.target)})});
+      const j=await r.json().catch(()=>({})); if(!r.ok){ $('#fpMsg').textContent=j.error||'error'; resetTS(e.target); return; }
+      $('#fpMsg').textContent=L?'إن كان الحساب موجودًا فقد أُرسل الرابط.':'If the account exists, the link has been sent.'; };
+    attachTS($('#fpForm'));
+  },
+  resetForm(app,token){
+    const L=lang==='ar';
+    app.innerHTML=`<h1>${L?'كلمة مرور جديدة':'New password'}</h1><form class="form-grid panel" id="rsForm">
+      <label>${L?'كلمة مرور جديدة (10 أحرف على الأقل، حروف وأرقام)':'New password (min 10 chars, letters and digits)'}<input name="n" type="password" minlength="10" required></label>
+      <label>${L?'أعد كتابتها':'Repeat it'}<input name="n2" type="password" minlength="10" required></label>
+      <button class="btn">${L?'حفظ':'Save'}</button><p class="small" id="rsMsg"></p></form>`;
+    $('#rsForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target);
+      if(fd.get('n')!==fd.get('n2')){ $('#rsMsg').textContent=L?'كلمتا المرور غير متطابقتين':'Passwords do not match'; return; }
+      const r=await fetch('/api/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,password:fd.get('n')})});
+      const j=await r.json().catch(()=>({})); if(!r.ok){ $('#rsMsg').textContent=j.error||'error'; return; }
+      history.replaceState(null,'',location.pathname); this.token=''; localStorage.removeItem('tt-admin-token'); this.render(); };
   },
   forceChange(app){
     app.innerHTML=`<h1>${esc(t('admin'))}</h1><form class="form-grid panel" id="pwForm"><p><b>${lang==='ar'?'يجب تغيير كلمة المرور الافتراضية قبل المتابعة':'You must change the default password before continuing'}</b></p>

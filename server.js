@@ -78,6 +78,9 @@ function slugify(s) { return String(s || '').toLowerCase().trim().replace(/[^a-z
 
 /* ---------- http helpers ---------- */
 const SITE_URL = (process.env.SITE_URL || '').replace(/\/+$/, '');
+/* The dashboard lives at a secret path (ADMIN_PATH). It is never linked, never in the sitemap or robots.txt. */
+const ADMIN_PATH = (() => { let a = String(process.env.ADMIN_PATH || '').trim(); if (!a) return IS_PROD ? '' : '/admin'; a = '/' + a.replace(/^\/+|\/+$/g, ''); return /^\/[A-Za-z0-9_-]{12,80}$/.test(a) || !IS_PROD ? a : ''; })();
+if (IS_PROD && !ADMIN_PATH) console.warn('[admin] ADMIN_PATH not set (or too short): the dashboard page is disabled');
 function baseUrl(req) { return SITE_URL || ((req.headers['x-forwarded-proto'] || 'http').split(',')[0] + '://' + req.headers.host); }
 function ipOf(req) {
   if (process.env.TRUST_PROXY === '1') {
@@ -169,6 +172,11 @@ function sendBuffer(req, res, code, buf, type, ext, headers) {
   res.writeHead(code, { 'Content-Type': type, 'Content-Length': out.length, Vary: 'Accept-Encoding', ...(enc ? { 'Content-Encoding': enc } : {}), ...SEC, ...headers });
   res.end(out);
 }
+function serveAdminShell(req, res) {
+  const head = '<title>Dashboard</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="x-ap" content="' + ADMIN_PATH + '">';
+  let html = TEMPLATE.replace('<!--SEO_HEAD-->', head).replace('<!--SEO_BODY-->', '');
+  sendBuffer(req, res, 200, Buffer.from(html), 'text/html; charset=utf-8', '.html', { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow, noarchive' });
+}
 function servePage(req, res, url) {
   const route = seo.resolve(db, url.pathname);
   const lang = url.searchParams.get('lang') === 'en' ? 'en' : 'ar';
@@ -182,12 +190,14 @@ function servePage(req, res, url) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = url.pathname;
+  const isAdminPage = !!ADMIN_PATH && (p === ADMIN_PATH || p === ADMIN_PATH + '/');
   const ip = ipOf(req);
   try {
     if (p === '/health' || p === '/healthz') {
       if (req.method === 'HEAD') { res.writeHead(200, { 'Cache-Control': 'no-store' }); return res.end(); }
       const d = await store.ping(); return send(res, d.ok ? 200 : 503, { ok: d.ok, db: d.mode, uptime: Math.round(process.uptime()) });
     }
+    if (isAdminPage && (req.method === 'GET' || req.method === 'HEAD')) return serveAdminShell(req, res);
     if (p.startsWith('/api/') && hit('api:' + ip, 60000, 240)) return send(res, 429, { error: 'rate_limited' });
 
     // ---------- API ----------
@@ -240,6 +250,38 @@ const server = http.createServer(async (req, res) => {
       if (u.role === 'admin') { out.staff = db.staff.map(s => ({ id: s.id, username: s.username, name: s.name, role: s.role, active: s.active })); out.audit = db.audit; out.integrations = { ...adapters.status(), db: store.mode(), lastBackup: db.meta.lastBackup || null }; }
       else { out.staff = []; out.audit = []; }
       return send(res, 200, out);
+    }
+    if (p === '/api/forgot' && req.method === 'POST') {
+      const b = await readBody(req, 5000);
+      const uname = String(b.username || '').slice(0, 60);
+      if (hit('forgot:' + ip, 3600000, 5) || hit('forgotu:' + uname.toLowerCase(), 3600000, 3)) return send(res, 429, { error: 'too_many_attempts' });
+      if (!(await adapters.verifyTurnstile(b.cf, ip))) return send(res, 400, { error: 'captcha_failed' });
+      const u = db.staff.find(x => x.username === uname && x.active && x.role === 'admin');
+      if (u && SITE_URL && ADMIN_PATH) {
+        const tok = crypto.randomBytes(32).toString('hex');
+        const now = Date.now(); db.resets = db.resets || {};
+        Object.keys(db.resets).forEach(k => { if (now - db.resets[k].at > 30 * 60000 || db.resets[k].userId === u.id) delete db.resets[k]; });
+        db.resets[sha(tok)] = { userId: u.id, at: now }; saveDB();
+        audit(u.username, 'forgot_password_requested', 'staff', '#' + u.id); saveDB();
+        adapters.notifyPrivate('إعادة تعيين كلمة المرور', 'طلب إعادة تعيين كلمة مرور لوحة التحكم.\nالرابط صالح 30 دقيقة ويعمل مرة واحدة. إن لم تطلبه فتجاهله:\n' + SITE_URL + ADMIN_PATH + '#reset=' + tok);
+      }
+      return send(res, 200, { ok: true });   // same answer whether or not the account exists
+    }
+    if (p === '/api/reset' && req.method === 'POST') {
+      const b = await readBody(req, 5000);
+      if (hit('reset:' + ip, 600000, 10)) return send(res, 429, { error: 'too_many_attempts' });
+      const np = String(b.password || '');
+      const r = String(b.token || '').length === 64 ? (db.resets || {})[sha(String(b.token))] : null;
+      if (!r || Date.now() - r.at > 30 * 60000) return send(res, 400, { error: 'invalid_or_expired_link' });
+      if (!strongPw(np)) return send(res, 400, { error: 'weak_password_min10_letters_and_digits' });
+      const u = db.staff.find(x => x.id === r.userId && x.active);
+      if (!u) return send(res, 400, { error: 'invalid_or_expired_link' });
+      u.passwordHash = hashPw(np); u.mustChangePassword = false;
+      delete db.resets[sha(String(b.token))];
+      Object.keys(db.sessions).forEach(k => { if (db.sessions[k].userId === u.id) delete db.sessions[k]; });
+      audit(u.username, 'reset_password', 'staff', '#' + u.id); saveDB();
+      adapters.notifyPrivate('تم تغيير كلمة المرور', 'تم تغيير كلمة مرور لوحة التحكم عبر رابط الاستعادة. إن لم تكن أنت فاتصل بالمطور فورًا.');
+      return send(res, 200, { ok: true });
     }
     if (p === '/api/change-password' && req.method === 'POST') {
       const u = auth(req); if (!u) return send(res, 401, { error: 'unauthorized' });
@@ -332,7 +374,7 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/')) return send(res, 404, { error: 'not_found' });
 
     // ---------- SEO files ----------
-    if (p === '/robots.txt') return send(res, 200, 'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ' + baseUrl(req) + '/sitemap.xml\n', 'text/plain; charset=utf-8', { 'Cache-Control': 'public, max-age=3600' });
+    if (p === '/robots.txt') return send(res, 200, 'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ' + baseUrl(req) + '/sitemap.xml\n', 'text/plain; charset=utf-8', { 'Cache-Control': 'public, max-age=3600' });
     if (p === '/sitemap.xml') return send(res, 200, seo.sitemap(db, baseUrl(req)), 'application/xml; charset=utf-8', { 'Cache-Control': 'public, max-age=3600' });
 
     // ---------- static ----------
