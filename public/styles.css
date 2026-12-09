@@ -347,3 +347,12 @@ main#app{display:flow-root}
 @media(max-width:860px){#menuBtn{order:99}}
 .hero-art img{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 22%),linear-gradient(to top,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent 0,#000 22%),linear-gradient(to top,transparent 0,#000 14%);mask-composite:intersect}
 .ts-box{min-height:65px}
+
+/* password show/hide toggle */
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{width:100%;padding-inline-end:44px}
+.pw-eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;padding:6px;color:#8a7a63;display:flex;align-items:center}
+.pw-eye:hover{color:#1E1410}
+/* admin dashboard stands alone, outside the site chrome */
+.admin-mode #siteHeader,.admin-mode #siteFooter,.admin-mode #waFloat{display:none}
+.admin-mode main#app{min-height:100vh}

@@ -32,6 +32,15 @@ const t = k => T[lang][k] || k;
 const pick = (o, base) => (o[base + (lang === 'ar' ? 'Ar' : 'En')] || o[base + 'Ar'] || o[base + 'En'] || '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){ const el=$('#toast'); el.textContent=msg; el.hidden=false; setTimeout(()=>el.hidden=true,2600); }
+const ERRS={
+  ar:{wrong_current_password:'كلمة المرور الحالية غير صحيحة',weak_password_min10_letters_and_digits:'كلمة المرور ضعيفة: 10 أحرف على الأقل وتتضمن حروفًا وأرقامًا',invalid_credentials:'اسم المستخدم أو كلمة المرور غير صحيحة',username_and_password_required:'أدخل اسم المستخدم وكلمة المرور',too_many_attempts:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',rate_limited:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',too_many_requests:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',captcha_failed:'فشل التحقق، أعد المحاولة',invalid_or_expired_link:'الرابط غير صالح أو منتهي الصلاحية',password_change_required:'يجب تغيير كلمة المرور أولًا',username_taken:'اسم المستخدم مستخدم مسبقًا',invalid_username:'اسم مستخدم غير صالح',unauthorized:'غير مصرح، سجّل الدخول من جديد',forbidden:'غير مصرح',server_error:'حدث خطأ في الخادم، أعد المحاولة',backup_failed:'فشل النسخ الاحتياطي',cannot_remove_last_admin:'لا يمكن إزالة آخر مدير',cannot_delete_self:'لا يمكنك حذف حسابك',image_too_large:'الصورة كبيرة جدًا',invalid_image:'صورة غير صالحة',invalid_role:'دور غير صالح',name_phone_text_required:'يرجى تعبئة جميع الحقول المطلوبة',name_text_rating_required:'يرجى تعبئة جميع الحقول المطلوبة',too_many_reviews:'أرسلت تقييمًا مؤخرًا، شكرًا لك',not_found:'غير موجود',method_not_allowed:'طلب غير صالح',unknown_collection:'طلب غير صالح'},
+  en:{wrong_current_password:'Current password is incorrect',weak_password_min10_letters_and_digits:'Weak password: at least 10 characters with letters and digits',invalid_credentials:'Incorrect username or password',username_and_password_required:'Enter username and password',too_many_attempts:'Too many attempts, wait a bit and retry',rate_limited:'Too many attempts, wait a bit and retry',too_many_requests:'Too many attempts, wait a bit and retry',captcha_failed:'Verification failed, retry',invalid_or_expired_link:'The link is invalid or expired',password_change_required:'You must change the password first',username_taken:'Username already taken',invalid_username:'Invalid username',unauthorized:'Not authorized, log in again',forbidden:'Not authorized',server_error:'Server error, retry',backup_failed:'Backup failed',cannot_remove_last_admin:'Cannot remove the last admin',cannot_delete_self:'You cannot delete your own account',image_too_large:'Image too large',invalid_image:'Invalid image',invalid_role:'Invalid role',name_phone_text_required:'Please fill all required fields',name_text_rating_required:'Please fill all required fields',too_many_reviews:'You submitted a review recently, thank you',not_found:'Not found',method_not_allowed:'Invalid request',unknown_collection:'Invalid request'}
+};
+function errMsg(code){ return (ERRS[lang]&&ERRS[lang][code]) || (code ? String(code) : (lang==='ar'?'حدث خطأ':'Error')); }
+const EYE_ON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c2 0 3.7.6 5.1 1.5M22 12s-3.5 7-10 7c-2 0-3.7-.6-5.1-1.5"/><path d="M3 3l18 18"/></svg>';
+function pwInput(name,extra){ return `<span class="pw-wrap"><input name="${name}" type="password" ${extra||''}><button type="button" class="pw-eye" tabindex="-1" aria-label="show password">${EYE_ON}</button></span>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest('.pw-eye'); if(!b) return; const i=b.parentElement.querySelector('input'); const show=i.type==='password'; i.type=show?'text':'password'; b.innerHTML=show?EYE_OFF:EYE_ON; b.setAttribute('aria-label',show?'hide password':'show password'); i.focus(); });
 function waLink(text){ const n=(D.settings.whatsapp||'').replace(/\D/g,''); return n ? 'https://wa.me/'+n+(text?('?text='+encodeURIComponent(text)):'') : '#'; }
 
 function applyLang(){
@@ -126,7 +135,7 @@ function bindReviewForm(){
   f.onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(f);
     const r=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:fd.get('name'),text:fd.get('text'),rating,cf:cfOf(f)})});
     const j=await r.json().catch(()=>({}));
-    $('#reviewMsg').textContent = r.ok ? t('reviewThanks') : (j.error||'error');
+    $('#reviewMsg').textContent = r.ok ? t('reviewThanks') : errMsg(j.error);
     if(r.ok) f.reset(); resetTS(f); };
 }
 function reviewsSectionHTML(){
@@ -221,7 +230,9 @@ function route(){
   document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===page||(page===''&&a.dataset.nav==='home')));
   const app=$('#app');
   const AP=(document.querySelector('meta[name=x-ap]')||{}).content;
-  if(AP && location.pathname.replace(/\/+$/,'')===AP){ Admin.render(); }
+  const isAdmin=!!AP && location.pathname.replace(/\/+$/,'')===AP;
+  document.body.classList.toggle('admin-mode',isAdmin);
+  if(isAdmin){ Admin.render(); }
   else if(page===''||page==='home'){ app.innerHTML=Views.home(); bindWaForm(); bindReviewForm(); }
   else if(page==='reviews'){ app.innerHTML=Views.reviews(); bindReviewForm(); }
   else if(page==='cases'){ app.innerHTML=Views.cases(); bindCases(); }
@@ -261,11 +272,11 @@ const Admin = {
     const app=$('#app');
     const rm=/^#reset=([a-f0-9]{64})$/.exec(location.hash); if(rm){ return this.resetForm(app,rm[1]); }
     if(!this.token){ app.innerHTML=`<h1>${esc(t('admin'))}</h1><form class="form-grid panel" id="loginForm">
-      <label>${esc(t('username'))}<input name="u" required></label><label>${esc(t('password'))}<input name="p" type="password" required></label>
+      <label>${esc(t('username'))}<input name="u" required></label><label>${esc(t('password'))}${pwInput('p','required')}</label>
       <button class="btn">${esc(t('login'))}</button><p class="small" id="loginErr"></p></form>`;
       $('#loginForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target);
         const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:fd.get('u'),password:fd.get('p'),cf:cfOf(e.target)})});
-        const j=await r.json(); if(!r.ok){ $('#loginErr').textContent=j.error||'error'; resetTS(e.target); return; }
+        const j=await r.json(); if(!r.ok){ $('#loginErr').textContent=errMsg(j.error); resetTS(e.target); return; }
         this.token=j.token; localStorage.setItem('tt-admin-token',this.token); this.render(); };
       const L=lang==='ar';
       $('#loginForm').insertAdjacentHTML('beforeend',`<p class="small"><a href="#" id="forgotLnk">${L?'نسيت كلمة المرور؟':'Forgot password?'}</a></p>`);
@@ -310,28 +321,28 @@ const Admin = {
       <label>${esc(t('username'))}<input name="u" required></label><button class="btn">${L?'إرسال الرابط':'Send link'}</button><p class="small" id="fpMsg"></p></form>`;
     $('#fpForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target);
       const r=await fetch('/api/forgot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:fd.get('u'),cf:cfOf(e.target)})});
-      const j=await r.json().catch(()=>({})); if(!r.ok){ $('#fpMsg').textContent=j.error||'error'; resetTS(e.target); return; }
+      const j=await r.json().catch(()=>({})); if(!r.ok){ $('#fpMsg').textContent=errMsg(j.error); resetTS(e.target); return; }
       $('#fpMsg').textContent=L?'إن كان الحساب موجودًا فقد أُرسل الرابط.':'If the account exists, the link has been sent.'; };
     attachTS($('#fpForm'));
   },
   resetForm(app,token){
     const L=lang==='ar';
     app.innerHTML=`<h1>${L?'كلمة مرور جديدة':'New password'}</h1><form class="form-grid panel" id="rsForm">
-      <label>${L?'كلمة مرور جديدة (10 أحرف على الأقل، حروف وأرقام)':'New password (min 10 chars, letters and digits)'}<input name="n" type="password" minlength="10" required></label>
-      <label>${L?'أعد كتابتها':'Repeat it'}<input name="n2" type="password" minlength="10" required></label>
+      <label>${L?'كلمة مرور جديدة (10 أحرف على الأقل، حروف وأرقام)':'New password (min 10 chars, letters and digits)'}${pwInput('n','minlength="10" required')}</label>
+      <label>${L?'أعد كتابتها':'Repeat it'}${pwInput('n2','minlength="10" required')}</label>
       <button class="btn">${L?'حفظ':'Save'}</button><p class="small" id="rsMsg"></p></form>`;
     $('#rsForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target);
       if(fd.get('n')!==fd.get('n2')){ $('#rsMsg').textContent=L?'كلمتا المرور غير متطابقتين':'Passwords do not match'; return; }
       const r=await fetch('/api/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,password:fd.get('n')})});
-      const j=await r.json().catch(()=>({})); if(!r.ok){ $('#rsMsg').textContent=j.error||'error'; return; }
+      const j=await r.json().catch(()=>({})); if(!r.ok){ $('#rsMsg').textContent=errMsg(j.error); return; }
       history.replaceState(null,'',location.pathname); this.token=''; localStorage.removeItem('tt-admin-token'); this.render(); };
   },
   forceChange(app){
     app.innerHTML=`<h1>${esc(t('admin'))}</h1><form class="form-grid panel" id="pwForm"><p><b>${lang==='ar'?'يجب تغيير كلمة المرور الافتراضية قبل المتابعة':'You must change the default password before continuing'}</b></p>
-      <label>${lang==='ar'?'كلمة المرور الحالية':'Current password'}<input name="c" type="password" required></label>
-      <label>${lang==='ar'?'كلمة مرور جديدة (10 أحرف على الأقل، حروف وأرقام)':'New password (min 10 chars, letters and digits)'}<input name="n" type="password" minlength="10" required></label>
+      <label>${lang==='ar'?'كلمة المرور الحالية':'Current password'}${pwInput('c','required')}</label>
+      <label>${lang==='ar'?'كلمة مرور جديدة (10 أحرف على الأقل، حروف وأرقام)':'New password (min 10 chars, letters and digits)'}${pwInput('n','minlength="10" required')}</label>
       <button class="btn">${esc(t('save'))}</button><p class="small" id="pwErr"></p></form>`;
-    $('#pwForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); const j=await this.api('/api/change-password','POST',{current:fd.get('c'),next:fd.get('n')}); if(j.error){ $('#pwErr').textContent=j.error; return; } toast('✓'); this.render(); };
+    $('#pwForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); const j=await this.api('/api/change-password','POST',{current:fd.get('c'),next:fd.get('n')}); if(j.error){ $('#pwErr').textContent=errMsg(j.error); return; } toast('✓'); this.render(); };
   },
   renderCrud(body){
     const d=this.data, tab=this.tab;
@@ -343,19 +354,19 @@ const Admin = {
       faqs:{fields:[['questionAr','السؤال عربي'],['questionEn','Question EN'],['answerAr','الإجابة عربي','ta'],['answerEn','Answer EN','ta'],['categoryAr','التصنيف عربي'],['categoryEn','Category EN'],['sortOrder','ترتيب','number'],['published','منشور','check']],label:r=>r.questionAr},
       experience:{fields:[['titleAr','العنوان عربي'],['titleEn','Title EN'],['orgAr','الجهة عربي'],['orgEn','Org EN'],['year','السنة'],['type','النوع: milestone/certificate/course'],['descriptionAr','الوصف عربي','ta'],['descriptionEn','Description EN','ta'],['docImage','رابط صورة الوثيقة'],['sortOrder','ترتيب','number']],label:r=>r.titleAr},
       reviews:{fields:[['name','الاسم'],['rating','التقييم 1-5','number'],['text','نص الرأي','ta'],['published','منشور (موافقة)','check']],label:r=>r.name+' ★'+r.rating},
-      staff:{fields:[['username','اسم المستخدم'],['name','الاسم'],['role','الدور','roleselect'],['password','كلمة مرور جديدة (عند الإنشاء/التغيير)'],['active','مفعّل','check']],label:r=>r.username}
+      staff:{fields:[['username','اسم المستخدم'],['name','الاسم'],['role','الدور','roleselect'],['password','كلمة مرور جديدة (عند الإنشاء/التغيير)','pw'],['active','مفعّل','check']],label:r=>r.username}
     }[tab];
     if(!conf){ body.innerHTML=''; return; }
     const rows=d[tab]||[];
     body.innerHTML=`<div class="panel"><h3>${esc(t('add'))}</h3><form id="crudForm" class="form-grid" style="max-width:100%">
-      ${conf.fields.map(([k,lbl,ty])=> ty==='check'?`<label><input type="checkbox" name="${k}" style="width:auto"> ${esc(lbl)}</label>` : ty==='ta'?`<label>${esc(lbl)}<textarea name="${k}" rows="2"></textarea></label>` : ty==='roleselect'?`<label>${esc(lbl)}<select name="${k}">${[['admin','مدير كامل'],['content','محتوى'],['cases','حالات'],['products','منتجات ومقالات']].map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>` : ty==='catselect'?`<label>${esc(lbl)}<select name="${k}" required><option value="">—</option>${d.categories.map(c=>`<option value="${c.id}">${esc(c.nameAr)}</option>`).join('')}</select></label>` : `<label>${esc(lbl)}<input name="${k}" type="${ty||'text'}"></label>`).join('')}
+      ${conf.fields.map(([k,lbl,ty])=> ty==='check'?`<label><input type="checkbox" name="${k}" style="width:auto"> ${esc(lbl)}</label>` : ty==='ta'?`<label>${esc(lbl)}<textarea name="${k}" rows="2"></textarea></label>` : ty==='roleselect'?`<label>${esc(lbl)}<select name="${k}">${[['admin','مدير كامل'],['content','محتوى'],['cases','حالات'],['products','منتجات ومقالات']].map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></label>` : ty==='catselect'?`<label>${esc(lbl)}<select name="${k}" required><option value="">—</option>${d.categories.map(c=>`<option value="${c.id}">${esc(c.nameAr)}</option>`).join('')}</select></label>` : ty==='pw'?`<label>${esc(lbl)}${pwInput(k,'autocomplete="new-password"')}</label>` : `<label>${esc(lbl)}<input name="${k}" type="${ty||'text'}"></label>`).join('')}
       <button class="btn">${esc(t('save'))}</button></form></div>
       <table class="mt"><tr><th>#</th><th></th><th></th></tr>${rows.map(r=>`<tr><td>${r.id}</td><td>${esc(conf.label(r)||'')}</td><td class="rowflex"><button class="btn small ghost" data-ed="${r.id}">${esc(t('edit'))}</button><button class="btn small danger" data-del="${r.id}">${esc(t('del'))}</button></td></tr>`).join('')}</table>
       <div id="extraZone"></div>`;
     $('#crudForm').onsubmit=async e=>{ e.preventDefault(); const o={}; const fd=new FormData(e.target);
       conf.fields.forEach(([k,,ty])=>{ if(ty==='check') o[k]=fd.get(k)==='on'; else if(ty==='number'||ty==='catselect') o[k]=Number(fd.get(k)||0); else o[k]=fd.get(k)||''; });
       const id=e.target.dataset.editId; const r=await this.api('/api/crud/'+tab+(id?'/'+id:''),'POST',o);
-      if(r.error){ toast(r.error); return; } toast('✓'); this.data=await this.api('/api/admin'); D=await (await fetch('/api/public')).json(); this.render(); };
+      if(r.error){ toast(errMsg(r.error)); return; } toast('✓'); this.data=await this.api('/api/admin'); D=await (await fetch('/api/public')).json(); this.render(); };
     body.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('؟')) return; await this.api('/api/crud/'+tab+'/'+b.dataset.del,'DELETE'); this.data=await this.api('/api/admin'); D=await (await fetch('/api/public')).json(); this.render(); });
     body.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{ const r=rows.find(x=>x.id===Number(b.dataset.ed)); const f=$('#crudForm'); f.dataset.editId=r.id;
       conf.fields.forEach(([k,,ty])=>{ const inp=f.elements[k]; if(!inp) return; if(ty==='check') inp.checked=!!r[k]; else inp.value=r[k]??''; }); window.scrollTo(0,0); });
@@ -384,12 +395,12 @@ const Admin = {
     $('#mediaForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); const o={caseId:Number(fd.get('caseId')),stage:fd.get('stage'),captionAr:fd.get('captionAr')||'',captionEn:fd.get('captionEn')||'',stageNoteAr:fd.get('stageNoteAr')||'',stageNoteEn:fd.get('stageNoteEn')||'',consentConfirmed:fd.get('consentConfirmed')==='on',isPrimary:fd.get('isPrimary')==='on',url:fd.get('url')||''};
       const file=$('#mediaFile').files[0];
       if(file){ const dataUrl=await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.readAsDataURL(file); });
-        const up=await this.api('/api/upload','POST',{dataUrl}); if(up.error){ toast(up.error); return; } o.url=up.url; }
+        const up=await this.api('/api/upload','POST',{dataUrl}); if(up.error){ toast(errMsg(up.error)); return; } o.url=up.url; }
       if(!o.url){ toast('image required'); return; }
-      const r=await this.api('/api/crud/caseMedia','POST',o); if(r.error){ toast(r.error); return; } toast('✓'); this.data=await this.api('/api/admin'); D=await (await fetch('/api/public')).json(); this.render(); };
+      const r=await this.api('/api/crud/caseMedia','POST',o); if(r.error){ toast(errMsg(r.error)); return; } toast('✓'); this.data=await this.api('/api/admin'); D=await (await fetch('/api/public')).json(); this.render(); };
     $('#videoForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target);
       const r=await this.api('/api/crud/caseVideos','POST',{caseId:Number(fd.get('caseId')),youtubeUrl:fd.get('youtubeUrl')||'',titleAr:fd.get('titleAr')||'',titleEn:fd.get('titleEn')||''});
-      if(r.error){ toast(r.error); return; } toast('✓'); this.data=await this.api('/api/admin'); D=await (await fetch('/api/public')).json(); this.render(); };
+      if(r.error){ toast(errMsg(r.error)); return; } toast('✓'); this.data=await this.api('/api/admin'); D=await (await fetch('/api/public')).json(); this.render(); };
     zone.querySelectorAll('[data-delmedia]').forEach(b=>b.onclick=async()=>{ await this.api('/api/crud/caseMedia/'+b.dataset.delmedia,'DELETE'); this.data=await this.api('/api/admin'); D=await (await fetch('/api/public')).json(); this.render(); });
   }
 };
