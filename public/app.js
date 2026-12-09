@@ -206,7 +206,6 @@ const Views = {
       <p>${esc(pick(c,'description')||pick(c,'summary')||'')}</p>
       ${ms.length?`<div class="ba-wrap">${carouselHTML(c,true)}</div>`:`<div class="empty">${esc(t('noPhotos'))}</div>`}
       ${vids.map(v=>{const m=/[?&]v=([\w-]{6,})|youtu\.be\/([\w-]{6,})/.exec(v.youtubeUrl||'');const id=m&&(m[1]||m[2]);return id?`<div class="section"><h3>${esc(pick(v,'title')||'')}</h3><div style="aspect-ratio:16/9;max-width:720px"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/${id}" title="video" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>`:'';}).join('')}
-      ${t('noGuarantee')?`<div class="empty" style="text-align:start">${esc(t('noGuarantee'))}</div>`:''}
       <p class="rowflex mt"><a class="btn" target="_blank" rel="noopener" href="${waLink(pick(c,'title'))}">${esc(t('askAbout'))}</a>
       <button class="btn ghost" id="shareBtn">${esc(t('share'))}</button></p>
       ${rel.length?`<section class="section"><h2>${esc(t('related'))}</h2><div class="grid">${rel.map(caseCard).join('')}</div></section>`:''}`;
