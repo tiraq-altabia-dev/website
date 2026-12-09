@@ -643,8 +643,8 @@
       "categoryEn": "General Questions",
       "questionAr": "ما طبيعة الخدمات التي يقدمها النشاط؟",
       "questionEn": "What services does the practice offer?",
-      "answerAr": "يستقبل النشاط الاستفسارات حول الحالات المدرجة في مكتبة الحالات، ويقدم منتجات طبيعية مع معلومات واضحة عن طريقة استخدامها واحتياطاتها. لا يقدم الموقع تشخيصًا طبيًا ولا يغني عن مراجعة الطبيب المختص عند الحاجة.",
-      "answerEn": "The practice receives inquiries about the cases listed in the case library and offers natural products with clear usage and precaution information. This website does not provide medical diagnosis and does not replace consulting a specialist physician when needed.",
+      "answerAr": "يستقبل النشاط الاستفسارات حول الحالات المدرجة في مكتبة الحالات، ويقدم منتجات طبيعية مع معلومات واضحة عن طريقة استخدامها واحتياطاتها.",
+      "answerEn": "The practice receives inquiries about the cases listed in the case library and offers natural products with clear usage and precaution information.",
       "sortOrder": 1,
       "published": true
     },
@@ -731,8 +731,8 @@
       "categoryEn": "Usage & Precautions",
       "questionAr": "هل يمكن استخدام المنتجات دون استشارة مختص؟",
       "questionEn": "Can products be used without consulting a specialist?",
-      "answerAr": "المعلومات المنشورة في الموقع توعوية ولا تغني عن التشخيص والرعاية الطبية اللازمة. في الحالات الجدية أو المستمرة يجب مراجعة الطبيب المختص، ويمكن التواصل معنا للاستفسار قبل استخدام أي منتج.",
-      "answerEn": "The information published on this site is educational and does not replace necessary medical diagnosis and care. For serious or persistent conditions, see a specialist physician, and contact us with any questions before using a product.",
+      "answerAr": "تختلف احتياطات المنتجات بحسب العمر والحالة الصحية والأدوية المستخدمة. راجع الاحتياطات والتحذيرات في صفحة المنتج قبل الاستخدام، ويمكنك التواصل معنا للاستفسار عن تفاصيله.",
+      "answerEn": "Product precautions vary by age, health condition, and medications in use. Review the precautions and warnings on the product page before use, and contact us with any questions about its details.",
       "sortOrder": 9,
       "published": true
     },
