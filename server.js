@@ -133,7 +133,7 @@ function publicData() {
     categories: db.categories.slice().sort((a, b) => a.sortOrder - b.sortOrder),
     cases: db.cases.filter(pub), media: db.caseMedia.filter(m => m.consentConfirmed), videos: db.caseVideos,
     products: db.products.filter(pub), articles: db.articles.filter(pub),
-    faqs: db.faqs.filter(pub).sort((a, b) => a.sortOrder - b.sortOrder), experience: db.experience.slice().sort((a, b) => a.sortOrder - b.sortOrder),
+    faqs: db.faqs.filter(pub).sort((a, b) => a.sortOrder - b.sortOrder).map(f => f.id === 2 ? { ...f, answerAr: 'يستقبل النشاط الاستفسارات حول الحالات المدرجة في مكتبة الحالات، ويقدم منتجات طبيعية مع معلومات واضحة عن طريقة استخدامها واحتياطاتها.', answerEn: 'The practice receives inquiries about the cases listed in the case library and offers natural products with clear usage and precaution information.' } : f.id === 10 ? { ...f, answerAr: 'تختلف احتياطات المنتجات بحسب العمر والحالة الصحية والأدوية المستخدمة. راجع الاحتياطات والتحذيرات في صفحة المنتج قبل الاستخدام، ويمكنك التواصل معنا للاستفسار عن تفاصيله.', answerEn: 'Product precautions vary by age, health condition, and medications in use. Review the precautions and warnings on the product page before use, and contact us with any questions about its details.' } : f), experience: db.experience.slice().sort((a, b) => a.sortOrder - b.sortOrder),
     reviews: rs.map(r => ({ id: r.id, name: r.name, rating: r.rating, text: r.text, createdAt: r.createdAt, relatedType: r.relatedType, relatedSlug: r.relatedSlug })),
     rating: rs.length ? { avg: Math.round(rs.reduce((s, r) => s + (Number(r.rating) || 0), 0) / rs.length * 10) / 10, count: rs.length } : { avg: 0, count: 0 },
     config: adapters.publicConfig()
