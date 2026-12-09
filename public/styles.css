@@ -376,3 +376,7 @@ main#app{display:flow-root}
 .ba-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6)}.ba-dots i.on{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .ba .stage-chip{z-index:2}
 .ba-cap{text-align:center;margin:8px 0 0;min-height:1.4em;color:var(--ink,#2B211C)}
+.card .ba{aspect-ratio:1/1}
+.ba-wrap .ba{aspect-ratio:4/5}
+.card .thumb.carousel,.card .ba{border-radius:0 0 50% 50% / 0 0 12% 12%}
+.slide img{object-position:center 45%}
