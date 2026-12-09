@@ -356,3 +356,23 @@ main#app{display:flow-root}
 /* admin dashboard stands alone, outside the site chrome */
 .admin-mode #siteHeader,.admin-mode #siteFooter,.admin-mode #waFloat{display:none}
 .admin-mode main#app{min-height:100vh}
+
+/* before/after swipe slider + sensitive images */
+.ba{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f1e7d0}
+.card .ba{border-radius:0 0 50% 50% / 0 0 22% 22%;margin:0 0 6px}
+.ba-wrap{max-width:720px;margin:12px auto}
+.ba-wrap .ba{border-radius:14px;margin:0}
+.ba-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.ba-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .25s}
+.slide.sens img{filter:blur(28px) brightness(.9);transform:scale(1.15)}
+.sens-cover{display:none;position:absolute;inset:0;width:100%;border:0;background:rgba(30,20,16,.35);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit;cursor:pointer;z-index:3;padding:12px;text-align:center}
+.slide.sens .sens-cover{display:flex}
+.sens-cover b{font-size:16px}.sens-cover span{font-size:13px;background:rgba(255,255,255,.9);color:#2A1B10;padding:4px 14px;border-radius:999px}
+.ba .nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:none;z-index:4;background:var(--gold-grad);color:#2A1B10;font-size:18px}
+.ba .prev{inset-inline-start:8px}.ba .next{inset-inline-end:8px}
+.ba-dots{position:absolute;bottom:8px;inset-inline-end:10px;display:flex;gap:5px;z-index:4}
+.ba-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6)}.ba-dots i.on{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.ba .stage-chip{z-index:2}
+.ba-cap{text-align:center;margin:8px 0 0;min-height:1.4em;color:var(--ink,#2B211C)}

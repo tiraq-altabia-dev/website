@@ -341,6 +341,7 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'POST') {
         const b = await readBody(req, 200000);
         PROTECTED.forEach(k => { delete b[k]; });
+        if (coll === 'caseMedia' && !id && typeof b.sensitive !== 'boolean') return send(res, 400, { error: 'sensitive_required' });
         if (coll === 'staff') {
           if (b.role !== undefined && !ROLES.includes(b.role)) return send(res, 400, { error: 'invalid_role' });
           if (b.username !== undefined) { b.username = String(b.username).trim().slice(0, 40); if (!/^[A-Za-z0-9_.-]{3,40}$/.test(b.username)) return send(res, 400, { error: 'invalid_username' }); if (db.staff.some(s => s.username === b.username && s.id !== id)) return send(res, 400, { error: 'username_taken' }); }

@@ -4,7 +4,7 @@ const T = {
   ar: { askAbout:'للاستفسار عن هذه الحالة تواصل معنا مباشرة.', stat1:'عامًا من الخبرة', stat2:'تصنيفًا', stat3:'حالة في المكتبة', stat4:'سؤالًا شائعًا', howTitle:'كيف نخدمك', how1t:'أرسل حالتك', how1d:'اكتب وصف المشكلة وبيانات التواصل عبر النموذج أو واتساب.', how2t:'نراجعها', how2d:'نراجع ما أرسلته ونقدّم معلومات واضحة بلا وعود علاجية.', how3t:'نرد عليك', how3d:'نتواصل معك مباشرة بالمعلومات المناسبة لحالتك.', ctaTitle:'عندك استفسار؟', ctaText:'تواصل معنا الآن وسنرد عليك بأقرب وقت.', sent:'تم إرسال رسالتك، شكرًا لك.', notFound:'الصفحة غير موجودة', backHome:'العودة للرئيسية', adminLogin:'دخول الإدارة', disclaimer:'المعلومات المعروضة تعريفية وتثقيفية ولا تغني عن استشارة الطبيب المختص.', privacyDefault:'نحترم خصوصيتك. نجمع فقط الاسم ورقم الهاتف ووصف الحالة الذي ترسله لنا عبر النموذج أو واتساب بغرض الرد عليك. لا نبيع بياناتك ولا نشاركها مع أي طرف آخر إلا بموافقتك أو بما يوجبه النظام.\nلا تُنشر صور الحالات إلا بموافقة صاحبها الصريحة.\nيمكنك طلب حذف بياناتك في أي وقت عبر التواصل معنا.', termsDefault:'المحتوى المعروض في الموقع تعريفي وتثقيفي، وليس تشخيصًا طبيًا ولا وعدًا أو ضمانًا بأي نتيجة علاجية.\nالمنتجات والمستحضرات لا تغني عن مراجعة الطبيب، ويجب استشارته خصوصًا للحوامل والمرضعات والأطفال ومن يتناولون أدوية.\nالاستفسار والطلب يتمان عبر واتساب أو الهاتف، ولا يوجد دفع إلكتروني على الموقع.\nنحتفظ بحق تعديل المحتوى والشروط في أي وقت.', brand:'ترياق الطبيعة', home:'الرئيسية', cases:'مكتبة الحالات', products:'منتجاتنا', articles:'التوعية الصحية', experience:'الخبرات والمسيرة', faq:'الأسئلة الشائعة', about:'من نحن', admin:'لوحة التحكم', contact:'تواصل معنا',
     heroTitle:'خبرة <span class="grad">25 عامًا</span> في المستحضرات الطبيعية والطب التكميلي', heroLead:'ترياق الطبيعة نشاط متخصص يعرض الحالات التي يستقبلها ويراجعها، ومنتجاته، ومقالات التوعية الصحية — بمعلومات واضحة وبلا وعود علاجية.', badge:'خبرة عملية 25 عامًا',
     explore:'استكشف مكتبة الحالات', wa:'تواصل عبر واتساب', featuredCases:'أبرز الحالات والخدمات', featuredProducts:'منتجات مختارة', latestArticles:'أحدث المقالات التوعوية', faqPreview:'أسئلة شائعة', viewAll:'عرض الكل', details:'عرض التفاصيل',
-    searchPh:'ابحث في الحالات…', allCats:'كل التصنيفات', before:'قبل', during:'أثناء', after:'بعد', noPhotos:'لا توجد صور منشورة لهذه الحالة بعد — الصور تُنشر فقط بموافقة أصحابها.', related:'حالات ذات صلة', share:'مشاركة', askAbout:'استفسر عن هذه الحالة',
+    searchPh:'ابحث في الحالات…', allCats:'كل التصنيفات', before:'قبل', sensTitle:'صورة طبية حساسة', sensTap:'اضغط لعرض الصورة', during:'أثناء', after:'بعد', noPhotos:'لا توجد صور منشورة لهذه الحالة بعد — الصور تُنشر فقط بموافقة أصحابها.', related:'حالات ذات صلة', share:'مشاركة', askAbout:'استفسر عن هذه الحالة',
     noGuarantee:'تنبيه: عرض هذه الحالة تعريفي بالحالات التي يستقبلها النشاط ويراجعها، وليس ضمانًا لأي نتيجة علاجية.',
     name:'الاسم', phone:'رقم الهاتف', problem:'وصف المشكلة أو المقترح', sendWa:'إرسال عبر واتساب', required:'يرجى تعبئة جميع الحقول.',
     usage:'طريقة الاستخدام', uses:'الاستخدامات المعلنة', warnings:'الاحتياطات والتحذيرات', ingredients:'المكونات',
@@ -15,7 +15,7 @@ const T = {
   en: { askAbout:'Contact us directly to ask about this case.', stat1:'years of experience', stat2:'categories', stat3:'cases in the library', stat4:'common questions', howTitle:'How we help', how1t:'Send your case', how1d:'Describe the problem and your contact details via the form or WhatsApp.', how2t:'We review it', how2d:'We review what you sent and give clear information with no treatment promises.', how3t:'We reply', how3d:'We contact you directly with information suited to your case.', ctaTitle:'Have a question?', ctaText:'Contact us now and we will reply as soon as we can.', sent:'Your message was sent, thank you.', notFound:'Page not found', backHome:'Back to home', adminLogin:'Admin login', disclaimer:'The information shown is educational and informational, and does not replace advice from a qualified doctor.', privacyDefault:'We respect your privacy. We only collect the name, phone number and description you send us through the form or WhatsApp, in order to reply to you. We do not sell your data or share it with anyone except with your consent or where the law requires.\nCase photos are published only with the owner\'s explicit consent.\nYou can ask us to delete your data at any time.', termsDefault:'The content on this site is informational and educational. It is not a medical diagnosis and not a promise or guarantee of any treatment result.\nProducts and preparations do not replace seeing a doctor; consult one especially if pregnant, breastfeeding, giving to children, or taking medication.\nEnquiries and orders are made via WhatsApp or phone; there is no online payment on this site.\nWe may update the content and these terms at any time.', brand:'Tiryaq Al-Tabia', home:'Home', cases:'Case Library', products:'Our Products', articles:'Health Awareness', experience:'Experience & Career', faq:'FAQ', about:'About Us', admin:'Admin Dashboard', contact:'Contact Us',
     heroTitle:'<span class="grad">25 years</span> of experience in natural preparations & complementary medicine', heroLead:'Tiryaq Al-Tabia presents the cases it receives and reviews, its products, and health-awareness articles — with clear information and no treatment promises.', badge:'25 years of hands-on experience',
     explore:'Explore the Case Library', wa:'Contact via WhatsApp', featuredCases:'Featured Cases & Services', featuredProducts:'Selected Products', latestArticles:'Latest Awareness Articles', faqPreview:'Frequently Asked Questions', viewAll:'View all', details:'View details',
-    searchPh:'Search cases…', allCats:'All categories', before:'Before', during:'During', after:'After', noPhotos:'No published photos for this case yet — photos are published only with their owners’ consent.', related:'Related Cases', share:'Share', askAbout:'Ask about this case',
+    searchPh:'Search cases…', allCats:'All categories', before:'Before', sensTitle:'Sensitive medical image', sensTap:'Tap to view', during:'During', after:'After', noPhotos:'No published photos for this case yet — photos are published only with their owners’ consent.', related:'Related Cases', share:'Share', askAbout:'Ask about this case',
     noGuarantee:'Note: presenting this case introduces the conditions the practice receives and reviews; it is not a guarantee of any treatment outcome.',
     name:'Name', phone:'Phone number', problem:'Describe your problem or suggestion', sendWa:'Send via WhatsApp', required:'Please fill in all fields.',
     usage:'How to Use', uses:'Stated Uses', warnings:'Precautions & Warnings', ingredients:'Ingredients',
@@ -33,8 +33,8 @@ const pick = (o, base) => (o[base + (lang === 'ar' ? 'Ar' : 'En')] || o[base + '
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){ const el=$('#toast'); el.textContent=msg; el.hidden=false; setTimeout(()=>el.hidden=true,2600); }
 const ERRS={
-  ar:{wrong_current_password:'كلمة المرور الحالية غير صحيحة',weak_password_min10_letters_and_digits:'كلمة المرور ضعيفة: 10 أحرف على الأقل وتتضمن حروفًا وأرقامًا',invalid_credentials:'اسم المستخدم أو كلمة المرور غير صحيحة',username_and_password_required:'أدخل اسم المستخدم وكلمة المرور',too_many_attempts:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',rate_limited:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',too_many_requests:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',captcha_failed:'فشل التحقق، أعد المحاولة',invalid_or_expired_link:'الرابط غير صالح أو منتهي الصلاحية',password_change_required:'يجب تغيير كلمة المرور أولًا',username_taken:'اسم المستخدم مستخدم مسبقًا',invalid_username:'اسم مستخدم غير صالح',unauthorized:'غير مصرح، سجّل الدخول من جديد',forbidden:'غير مصرح',server_error:'حدث خطأ في الخادم، أعد المحاولة',backup_failed:'فشل النسخ الاحتياطي',cannot_remove_last_admin:'لا يمكن إزالة آخر مدير',cannot_delete_self:'لا يمكنك حذف حسابك',image_too_large:'الصورة كبيرة جدًا',invalid_image:'صورة غير صالحة',invalid_role:'دور غير صالح',name_phone_text_required:'يرجى تعبئة جميع الحقول المطلوبة',name_text_rating_required:'يرجى تعبئة جميع الحقول المطلوبة',too_many_reviews:'أرسلت تقييمًا مؤخرًا، شكرًا لك',not_found:'غير موجود',method_not_allowed:'طلب غير صالح',unknown_collection:'طلب غير صالح'},
-  en:{wrong_current_password:'Current password is incorrect',weak_password_min10_letters_and_digits:'Weak password: at least 10 characters with letters and digits',invalid_credentials:'Incorrect username or password',username_and_password_required:'Enter username and password',too_many_attempts:'Too many attempts, wait a bit and retry',rate_limited:'Too many attempts, wait a bit and retry',too_many_requests:'Too many attempts, wait a bit and retry',captcha_failed:'Verification failed, retry',invalid_or_expired_link:'The link is invalid or expired',password_change_required:'You must change the password first',username_taken:'Username already taken',invalid_username:'Invalid username',unauthorized:'Not authorized, log in again',forbidden:'Not authorized',server_error:'Server error, retry',backup_failed:'Backup failed',cannot_remove_last_admin:'Cannot remove the last admin',cannot_delete_self:'You cannot delete your own account',image_too_large:'Image too large',invalid_image:'Invalid image',invalid_role:'Invalid role',name_phone_text_required:'Please fill all required fields',name_text_rating_required:'Please fill all required fields',too_many_reviews:'You submitted a review recently, thank you',not_found:'Not found',method_not_allowed:'Invalid request',unknown_collection:'Invalid request'}
+  ar:{sensitive_required:'حدد هل الصورة حساسة أم لا',wrong_current_password:'كلمة المرور الحالية غير صحيحة',weak_password_min10_letters_and_digits:'كلمة المرور ضعيفة: 10 أحرف على الأقل وتتضمن حروفًا وأرقامًا',invalid_credentials:'اسم المستخدم أو كلمة المرور غير صحيحة',username_and_password_required:'أدخل اسم المستخدم وكلمة المرور',too_many_attempts:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',rate_limited:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',too_many_requests:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة',captcha_failed:'فشل التحقق، أعد المحاولة',invalid_or_expired_link:'الرابط غير صالح أو منتهي الصلاحية',password_change_required:'يجب تغيير كلمة المرور أولًا',username_taken:'اسم المستخدم مستخدم مسبقًا',invalid_username:'اسم مستخدم غير صالح',unauthorized:'غير مصرح، سجّل الدخول من جديد',forbidden:'غير مصرح',server_error:'حدث خطأ في الخادم، أعد المحاولة',backup_failed:'فشل النسخ الاحتياطي',cannot_remove_last_admin:'لا يمكن إزالة آخر مدير',cannot_delete_self:'لا يمكنك حذف حسابك',image_too_large:'الصورة كبيرة جدًا',invalid_image:'صورة غير صالحة',invalid_role:'دور غير صالح',name_phone_text_required:'يرجى تعبئة جميع الحقول المطلوبة',name_text_rating_required:'يرجى تعبئة جميع الحقول المطلوبة',too_many_reviews:'أرسلت تقييمًا مؤخرًا، شكرًا لك',not_found:'غير موجود',method_not_allowed:'طلب غير صالح',unknown_collection:'طلب غير صالح'},
+  en:{sensitive_required:'Choose whether the image is sensitive',wrong_current_password:'Current password is incorrect',weak_password_min10_letters_and_digits:'Weak password: at least 10 characters with letters and digits',invalid_credentials:'Incorrect username or password',username_and_password_required:'Enter username and password',too_many_attempts:'Too many attempts, wait a bit and retry',rate_limited:'Too many attempts, wait a bit and retry',too_many_requests:'Too many attempts, wait a bit and retry',captcha_failed:'Verification failed, retry',invalid_or_expired_link:'The link is invalid or expired',password_change_required:'You must change the password first',username_taken:'Username already taken',invalid_username:'Invalid username',unauthorized:'Not authorized, log in again',forbidden:'Not authorized',server_error:'Server error, retry',backup_failed:'Backup failed',cannot_remove_last_admin:'Cannot remove the last admin',cannot_delete_self:'You cannot delete your own account',image_too_large:'Image too large',invalid_image:'Invalid image',invalid_role:'Invalid role',name_phone_text_required:'Please fill all required fields',name_text_rating_required:'Please fill all required fields',too_many_reviews:'You submitted a review recently, thank you',not_found:'Not found',method_not_allowed:'Invalid request',unknown_collection:'Invalid request'}
 };
 function errMsg(code){ return (ERRS[lang]&&ERRS[lang][code]) || (code ? String(code) : (lang==='ar'?'حدث خطأ':'Error')); }
 const EYE_ON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -78,19 +78,32 @@ const cfOf=f=>(new FormData(f)).get('cf-turnstile-response')||'';
 
 /* ---------- media helpers ---------- */
 function caseMedia(c){ return D.media.filter(m=>m.caseId===c.id); }
-function carouselHTML(c){
-  const ms=caseMedia(c);
-  if(!ms.length) return `<div class="thumb"><svg class="dropsvg" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3C887"/><stop offset="1" stop-color="#B8914A"/></linearGradient></defs><path d="M32 6C24 18 14 28 14 40a18 18 0 0 0 36 0C50 28 40 18 32 6z" fill="url(#dg)" opacity=".85"/><path d="M24 40a8 8 0 0 0 8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>`;
+const STAGE_ORD={before:0,during:1,after:2};
+function orderedMedia(c){ return caseMedia(c).slice().sort((x,y)=>(STAGE_ORD[x.stage]??1)-(STAGE_ORD[y.stage]??1)); }
+function isSens(m){ return m.sensitive!==false; }
+function slideHTML(m,c,big){
   const stageName={before:t('before'),during:t('during'),after:t('after')};
-  return `<div class="thumb carousel" data-car="${c.id}">${ms.map((m,i)=>`<img src="${esc(m.url)}" alt="${esc(pick(c,'title'))}" loading="lazy" decoding="async" width="400" height="300" style="display:${i===0?'block':'none'}" data-i="${i}"><span class="stage-chip" data-chip style="display:${i===0?'block':'none'}">${esc(stageName[m.stage]||'')}</span>`).join('')}
-  ${ms.length>1?`<button class="nav prev" data-car-btn="-1" aria-label="prev">‹</button><button class="nav next" data-car-btn="1" aria-label="next">›</button>`:''}</div>`;
+  const sens=isSens(m);
+  return `<div class="slide${sens?' sens':''}" data-cap="${esc((pick(m,'caption')||'')+(m.stageNoteAr||m.stageNoteEn?' — '+pick(m,'stageNote'):''))}"><img src="${esc(m.url)}" alt="${esc(pick(m,'caption')||pick(c,'title'))}" loading="lazy" decoding="async"><span class="stage-chip">${esc(stageName[m.stage]||'')}</span>${sens?`<button type="button" class="sens-cover" data-reveal><b>⚠ ${esc(t('sensTitle'))}</b><span>${esc(t('sensTap'))}</span></button>`:''}</div>`;
 }
+function carouselHTML(c,big){
+  const ms=orderedMedia(c);
+  if(!ms.length) return `<div class="thumb"><svg class="dropsvg" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3C887"/><stop offset="1" stop-color="#B8914A"/></linearGradient></defs><path d="M32 6C24 18 14 28 14 40a18 18 0 0 0 36 0C50 28 40 18 32 6z" fill="url(#dg)" opacity=".85"/><path d="M24 40a8 8 0 0 0 8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg></div>`;
+  const multi=ms.length>1;
+  return `<div class="ba${big?' ba-big':''}" data-ba><div class="ba-track" data-track>${ms.map(m=>slideHTML(m,c,false)).join('')}</div>
+  ${multi?`<button type="button" class="nav prev" data-ba-btn="-1" aria-label="prev">‹</button><button type="button" class="nav next" data-ba-btn="1" aria-label="next">›</button><div class="ba-dots">${ms.map((m,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>`:''}</div>${big?`<p class="ba-cap" data-bacap>${esc(ms[0] ? (pick(ms[0],'caption')||'') : '')}</p>`:''}`;
+}
+function baIndex(tr){ const w=tr.clientWidth||1; return Math.max(0,Math.min(tr.children.length-1,Math.round(Math.abs(tr.scrollLeft)/w))); }
+function baSync(tr){ const root=tr.closest('[data-ba]'); const i=baIndex(tr); root.querySelectorAll('.ba-dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+  const cap=root.parentElement.querySelector('[data-bacap]'); if(cap) cap.textContent=tr.children[i].dataset.cap||''; }
+document.addEventListener('scroll',e=>{ if(e.target.matches&&e.target.matches('[data-track]')) baSync(e.target); },true);
 document.addEventListener('click',e=>{
-  const btn=e.target.closest('[data-car-btn]');
-  if(btn){ const car=btn.closest('[data-car]'); const imgs=[...car.querySelectorAll('img')]; const chips=[...car.querySelectorAll('[data-chip]')];
-    let cur=imgs.findIndex(i=>i.style.display!=='none'); imgs[cur].style.display='none'; if(chips[cur])chips[cur].style.display='none';
-    cur=(cur+Number(btn.dataset.carBtn)+imgs.length)%imgs.length; imgs[cur].style.display='block'; if(chips[cur])chips[cur].style.display='block'; }
-  const lb=e.target.closest('[data-lightbox]');
+  const rv=e.target.closest('[data-reveal]');
+  if(rv){ e.preventDefault(); rv.closest('.slide').classList.remove('sens'); return; }
+  const btn=e.target.closest('[data-ba-btn]');
+  if(btn){ const tr=btn.closest('[data-ba]').querySelector('[data-track]'); const n=tr.children.length; const i=(baIndex(tr)+Number(btn.dataset.baBtn)+n)%n;
+    const el=tr.children[i]; tr.scrollTo({left:el.offsetLeft-(tr.children[0].offsetLeft),behavior:'smooth'}); }
+const lb=e.target.closest('[data-lightbox]');
   if(lb){ openLB(JSON.parse(lb.dataset.lightbox), Number(lb.dataset.idx||0)); }
 });
 let LB={list:[],i:0};
@@ -161,7 +174,7 @@ function bindWaForm(){
 
 const Views = {
   home(){
-    const feat=D.cases.filter(c=>c.featured); const showCases=(feat.length?feat:D.cases).slice(0,6);
+    const safe=D.cases.filter(c=>!caseMedia(c).some(isSens)); const feat=safe.filter(c=>c.featured); const showCases=(feat.length?feat:safe).slice(0,6);
     return `<section class="hero"><div><span class="badge25">✦ ${esc(t('badge'))}</span>
       <h1>${t('heroTitle')}</h1><p class="lead">${esc(t('heroLead'))}</p>
       <p class="rowflex"><a class="btn" href="/cases">${esc(t('explore'))}</a><a class="btn ghost" href="/contact">${esc(t('contact'))}</a></p></div>
@@ -185,12 +198,11 @@ const Views = {
   },
   caseDetail(c){
     const ms=caseMedia(c); const stageName={before:t('before'),during:t('during'),after:t('after')};
-    const groups=['before','during','after'].filter(s=>ms.some(m=>m.stage===s)).map(s=>`<h3>${esc(stageName[s])}</h3><div class="grid">${ms.filter(m=>m.stage===s).map((m)=>`<div class="card"><div class="thumb"><img src="${esc(m.url)}" alt="${esc(pick(m,'caption')||pick(c,'title'))}" data-lightbox='${esc(JSON.stringify(ms))}' data-idx="${ms.indexOf(m)}" style="cursor:zoom-in"></div><div class="pad"><p>${esc(pick(m,'caption')||'')}${m.stageNoteAr||m.stageNoteEn?(' — '+esc(pick(m,'stageNote'))):''}</p></div></div>`).join('')}</div>`).join('');
     const vids=D.videos.filter(v=>v.caseId===c.id);
     const rel=D.cases.filter(x=>x.categoryId===c.categoryId&&x.id!==c.id).slice(0,3);
     return `<p><a href="/cases">← ${esc(t('cases'))}</a></p><h1>${esc(pick(c,'title'))}</h1>
       <p>${esc(pick(c,'description')||pick(c,'summary')||'')}</p>
-      ${ms.length?groups:`<div class="empty">${esc(t('noPhotos'))}</div>`}
+      ${ms.length?`<div class="ba-wrap">${carouselHTML(c,true)}</div>`:`<div class="empty">${esc(t('noPhotos'))}</div>`}
       ${vids.map(v=>{const m=/[?&]v=([\w-]{6,})|youtu\.be\/([\w-]{6,})/.exec(v.youtubeUrl||'');const id=m&&(m[1]||m[2]);return id?`<div class="section"><h3>${esc(pick(v,'title')||'')}</h3><div style="aspect-ratio:16/9;max-width:720px"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/${id}" title="video" frameborder="0" allowfullscreen loading="lazy"></iframe></div></div>`:'';}).join('')}
       <div class="empty" style="text-align:start">${esc(t('noGuarantee'))}</div>
       <p class="rowflex mt"><a class="btn" target="_blank" rel="noopener" href="${waLink(pick(c,'title'))}">${esc(t('askAbout'))}</a>
@@ -382,6 +394,7 @@ const Admin = {
       <label>أو رابط صورة<input name="url"></label>
       <label>وصف عربي<input name="captionAr"></label><label>Caption EN<input name="captionEn"></label>
       <label>وصف زمني عربي<input name="stageNoteAr"></label><label>Stage note EN<input name="stageNoteEn"></label>
+      <label>هل الصورة حساسة؟ (إلزامي)<select name="sensitive" required><option value="">— اختر —</option><option value="yes">نعم، حساسة (تظهر مغبشة بتنبيه)</option><option value="no">لا، عادية</option></select></label>
       <label><input type="checkbox" name="consentConfirmed" style="width:auto"> توجد موافقة نشر واضحة من صاحب الصورة (إلزامي للظهور)</label>
       <label><input type="checkbox" name="isPrimary" style="width:auto"> صورة رئيسية</label>
       <button class="btn">${esc(t('save'))}</button></form>
@@ -390,9 +403,10 @@ const Admin = {
       <label>رابط YouTube<input name="youtubeUrl" dir="ltr"></label>
       <label>عنوان عربي<input name="titleAr"></label><label>Title EN<input name="titleEn"></label>
       <button class="btn">${esc(t('save'))}</button></form>
-    <table class="mt"><tr><th>#</th><th>case</th><th>stage</th><th>consent</th><th></th></tr>
-    ${d.caseMedia.map(m=>`<tr><td>${m.id}</td><td>${m.caseId}</td><td>${esc(m.stage)}</td><td>${m.consentConfirmed?'✓':'—'}</td><td><button class="btn small danger" data-delmedia="${m.id}">${esc(t('del'))}</button></td></tr>`).join('')}</table></div>`;
-    $('#mediaForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); const o={caseId:Number(fd.get('caseId')),stage:fd.get('stage'),captionAr:fd.get('captionAr')||'',captionEn:fd.get('captionEn')||'',stageNoteAr:fd.get('stageNoteAr')||'',stageNoteEn:fd.get('stageNoteEn')||'',consentConfirmed:fd.get('consentConfirmed')==='on',isPrimary:fd.get('isPrimary')==='on',url:fd.get('url')||''};
+    <table class="mt"><tr><th>#</th><th>case</th><th>stage</th><th>consent</th><th>حساسة</th><th></th></tr>
+    ${d.caseMedia.map(m=>`<tr><td>${m.id}</td><td>${m.caseId}</td><td>${esc(m.stage)}</td><td>${m.consentConfirmed?'✓':'—'}</td><td>${m.sensitive===false?'لا':'نعم'}</td><td><button class="btn small danger" data-delmedia="${m.id}">${esc(t('del'))}</button></td></tr>`).join('')}</table></div>`;
+    $('#mediaForm').onsubmit=async e=>{ e.preventDefault(); const fd=new FormData(e.target); const o={caseId:Number(fd.get('caseId')),stage:fd.get('stage'),captionAr:fd.get('captionAr')||'',captionEn:fd.get('captionEn')||'',stageNoteAr:fd.get('stageNoteAr')||'',stageNoteEn:fd.get('stageNoteEn')||'',consentConfirmed:fd.get('consentConfirmed')==='on',isPrimary:fd.get('isPrimary')==='on',sensitive:fd.get('sensitive')==='yes',url:fd.get('url')||''};
+      if(!fd.get('sensitive')){ toast('حدد هل الصورة حساسة أم لا'); return; }
       const file=$('#mediaFile').files[0];
       if(file){ const dataUrl=await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.readAsDataURL(file); });
         const up=await this.api('/api/upload','POST',{dataUrl}); if(up.error){ toast(errMsg(up.error)); return; } o.url=up.url; }
