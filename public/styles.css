@@ -380,3 +380,13 @@ main#app{display:flow-root}
 .ba-wrap .ba{aspect-ratio:4/5}
 .card .thumb.carousel,.card .ba{border-radius:0 0 50% 50% / 0 0 12% 12%}
 .slide img{object-position:center 45%}
+
+/* case photo frame: whole photo, portrait 4:5, soft blurred backdrop, tap to zoom */
+.ba-big .slide::before{content:"";position:absolute;inset:-20px;background:var(--bg) center/cover;filter:blur(24px) saturate(1.1);opacity:.55}
+.ba-big .slide img{position:relative;object-fit:contain;object-position:center;cursor:zoom-in}
+.ba-big .slide.sens img{transform:scale(1.05)}
+.ba-big .slide.sens::before{filter:blur(40px)}
+.dev-sig{margin-top:10px}
+.dev-sig a{display:inline-flex;align-items:center;gap:8px;color:#E3C887;font-size:14px;text-decoration:none;opacity:.9}
+.dev-sig a:hover{opacity:1}
+.dev-sig svg{color:#25D366}
